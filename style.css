@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* PARTICLE */
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* CONTAINER */
+.container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    position: relative;
+    z-index: 1;
+}
+
+/* PAGE */
+.page {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("foto keluarga.png") center/cover no-repeat;
+    position: relative;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* CARD */
+.card {
+    position: relative;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(15px);
+    animation: fadeUp 1s ease;
+}
+
+/* BANNER */
+.banner {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* ANIMASI */
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(50px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.zoom {
+    animation: zoom 4s infinite alternate;
+}
+
+@keyframes zoom {
+    from {transform: scale(1);}
+    to {transform: scale(1.1);}
+}
+
+/* BOX */
+.box {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* COUNTDOWN */
+.countdown {
+    margin: 10px;
+    color: gold;
+}
+
+/* QUOTE */
+.quote {
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ALAMAT */
+.alamat {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    background: gold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}

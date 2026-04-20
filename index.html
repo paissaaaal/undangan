@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Ultra Cinematic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+  <source src="music-undangan.mp3" type="audio/mp3">
+</audio>
+
+<!-- PARTICLE -->
+<canvas id="particles"></canvas>
+
+<div class="container" id="container">
+
+    <!-- HALAMAN 1 -->
+    <section class="page page1">
+        <div class="overlay"></div>
+        <div class="content zoom">
+            <h1>Undangan</h1>
+            <p>Geser ke atas ⬆️</p>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2 -->
+    <section class="page page2">
+        <div class="overlay"></div>
+        <div class="card">
+            <img src="banner ki haryo.jpeg" class="banner">
+        </div>
+    </section>
+
+    <!-- HALAMAN 3 -->
+    <section class="page page3">
+        <div class="overlay"></div>
+        <div class="card">
+            <h2>Hajatan</h2>
+            <h1>Tasyakuran Rumah</h1>
+
+            <p>Kepada Yth:</p>
+            <h3 id="namaTamu">Tamu Undangan</h3>
+
+            <p><b>Bpk. Heri Prayitno - Ibu Nur Maulidah</b></p>
+
+            <div class="countdown" id="countdown"></div>
+
+            <div class="box">
+                <p>📅 Jumat, 1 Mei 2026</p>
+                <p>🎶 Orjen & Tamu Undangan</p>
+                <p>⏰ 13.00 WIB – Selesai</p>
+                <hr>
+                <p>📅 Sabtu, 2 Mei 2026</p>
+                <p>⏰ 10.00 WIB – Selesai</p>
+                <hr>
+                <p>📅 Minggu, 3 Mei 2026</p>
+                <p>⏰ 10.00 WIB – Selesai</p>
+                <hr>
+                <p>📍 RT 06 RW 02 Gumayun</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN 4 (PENUTUP + MAP) -->
+    <section class="page page4">
+        <div class="overlay"></div>
+        <div class="card">
+
+            <h2>Terima Kasih</h2>
+
+            <p class="quote">
+            "Semoga rumah ini menjadi tempat yang penuh berkah,  
+            dipenuhi ketenangan, kebahagiaan, dan rahmat dari Allah SWT.  
+            Setiap langkah menjadi ibadah dan setiap doa dikabulkan."
+            </p>
+
+            <p>Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+
+            <!-- ALAMAT -->
+            <div class="alamat">
+                <p><b>Alamat:</b></p>
+                <p>RT 06 RW 02 Gumayun</p>
+            </div>
+
+            <!-- MAP BUTTON -->
+            <button onclick="bukaMaps()">📍 Lihat Lokasi</button>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+// SCROLL CINEMATIC
+let container = document.getElementById("container");
+container.addEventListener("wheel", (e)=>{
+    e.preventDefault();
+    container.scrollBy({
+        top: e.deltaY,
+        behavior: "smooth"
+    });
+});
+
+// NAMA TAMU
+const params = new URLSearchParams(window.location.search);
+const nama = params.get("to");
+if(nama){
+    document.getElementById("namaTamu").innerText = nama;
+}
+
+// MUSIK FADE IN
+let audio = document.getElementById("musik");
+audio.volume = 0;
+let played = false;
+
+function fadeIn(){
+    let vol = 0;
+    let interval = setInterval(()=>{
+        if(vol < 1){
+            vol += 0.05;
+            audio.volume = vol;
+        } else {
+            clearInterval(interval);
+        }
+    },200);
+}
+
+window.addEventListener("scroll", ()=>{
+    if(!played){
+        audio.play();
+        fadeIn();
+        played = true;
+    }
+});
+
+// COUNTDOWN
+const targetDate = new Date("May 1, 2026 13:00:00").getTime();
+
+setInterval(()=>{
+    let now = new Date().getTime();
+    let gap = targetDate - now;
+
+    let d = Math.floor(gap / (1000*60*60*24));
+    let h = Math.floor((gap % (1000*60*60*24)) / (1000*60*60));
+    let m = Math.floor((gap % (1000*60*60)) / (1000*60));
+    let s = Math.floor((gap % (1000*60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        d+" Hari "+h+" Jam "+m+" Menit "+s+" Detik";
+},1000);
+
+// MAPS
+function bukaMaps(){
+    window.open("https://maps.google.com?q=RT+06+RW+02+Gumayun","_blank");
+}
+
+// PARTICLE
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<100;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*2
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+        ctx.fill();
+
+        s.y += 0.3;
+        if(s.y > canvas.height) s.y = 0;
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
